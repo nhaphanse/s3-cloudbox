@@ -1,27 +1,63 @@
-This is a Kotlin Multiplatform project targeting Desktop (JVM).
+# S3 CloudBox
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+A lightweight, cross-platform desktop file manager for Amazon S3 and S3-compatible storage (AWS, MinIO, Cloudflare R2, etc.).
 
-### Build and Run Desktop (JVM) Application
+Built with Kotlin Multiplatform + Jetpack Compose Desktop.
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
+## Features
+
+- **Connect** to any S3-compatible endpoint using access key credentials
+- **Browse** objects/files in your S3 buckets
+- **Upload** files with progress tracking
+- **Download** files with progress tracking
+- **Delete** objects from buckets
+
+## Tech Stack
+
+- Kotlin Multiplatform (JVM target)
+- Jetpack Compose Desktop (Material 3 UI)
+- AWS SDK for Kotlin (`aws.sdk.kotlin:s3`)
+
+## Supported Platforms
+
+- macOS (.dmg)
+- Windows (.msi)
+- Linux (.deb)
+
+## Screenshots
+
+### Storage connection setup
+
+![Storage connection setup](assets/screenshot-connection.png)
+
+### Bucket browser
+
+![Bucket browser](assets/screenshot-browser.png)
+
+## Build and Run
+
+### Development
+
+- macOS/Linux:
   ```shell
   ./gradlew :composeApp:run
   ```
-- on Windows
+- Windows:
   ```shell
   .\gradlew.bat :composeApp:run
   ```
 
----
+### Package Installer
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+- macOS:
+  ```shell
+  ./gradlew :composeApp:packageDmg
+  ```
+- Windows:
+  ```shell
+  .\gradlew.bat :composeApp:packageMsi
+  ```
+- Linux:
+  ```shell
+  ./gradlew :composeApp:packageDeb
+  ```
